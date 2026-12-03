@@ -65,7 +65,12 @@ CI uses this one. `ENV:prod` points to todomvc.com.
 
 ## Result
 
-Last run: 79 tests, 76 pass, 3 skipped.
+Last run (2026-12-03, macOS, Python 3.12, Google Chrome via `BROWSER_PATH`):
+
+| Run | Command | Tests | Pass | Fail | Skipped |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Mock, everything (web + API) | `pabot --processes 4 --variable ENV:mock ... testcases` | 79 | 76 | 0 | 3 |
+| Prod, TodoMVC on todomvc.com | `robot --variable ENV:prod ... testcases/web` | 45 | 42 | 0 | 3 |
 
 The 3 skipped ones are real bugs in the React TodoMVC build. They're tagged `known_issue` so they show up in
 the report with the error but don't break the pipeline:
