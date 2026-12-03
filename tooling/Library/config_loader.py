@@ -1,7 +1,7 @@
 """Reads config/environments/<ENV>.yaml so the same suites run on any environment.
 
     robot --variable ENV:prod testcases      # public TodoMVC site
-    robot --variable ENV:local testcases     # bundled copy, no internet needed
+    robot --variable ENV:mock testcases     # bundled app + API stub, no internet needed
 """
 from __future__ import annotations
 

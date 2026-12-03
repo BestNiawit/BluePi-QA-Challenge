@@ -1,0 +1,39 @@
+name: Nightly (prod)
+
+# Same web suite, pointed at the real todomvc.com, to catch changes on their side.
+# API suites still use the stub because the registration API is not public.
+
+on:
+  schedule:
+    - cron: "0 19 * * *"   # 02:00 Bangkok
+  workflow_dispatch:
+
+jobs:
+  web-prod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          pip install -r requirements.txt
+          rfbrowser init chromium
+      - name: Web suite on prod
+        run: |
+          robot --variable ENV:prod --skiponfailure known_issue \
+                --outputdir results testcases/web
+      - name: Summary
+        if: always()
+        run: python tooling/scripts/ci_summary.py results/output.xml >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: robot-results-prod
+          path: results/
+          retention-days: 14

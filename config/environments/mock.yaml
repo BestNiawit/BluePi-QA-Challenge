@@ -1,0 +1,7 @@
+# Everything runs on this machine, no internet needed:
+#   web: bundled copy of the React build in app_under_test/, served on a free port
+#   api: Flask stub of the registration API (tooling/Library/registration_stub.py)
+web:
+  base_url: "auto"
+api:
+  base_url: "auto"

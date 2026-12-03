@@ -1,14 +1,14 @@
-# TodoMVC (React) – Automation Test Cases
+# TodoMVC (React) Test Cases
 
-Source of truth for behaviour: the [TodoMVC app spec](https://github.com/tastejs/todomvc/blob/master/app-spec.md).
+Expected behaviour comes from the [TodoMVC app spec](https://github.com/tastejs/todomvc/blob/master/app-spec.md).
 Each row maps to a Robot test whose name starts with the ID (`TC_ADD_01 Add a single todo`) and carries the tag
-`test_id:tc-add-01`, so a failing test in `report.html` points straight back to this table, and
-`robot --include test_id:tc-add-01 testcases` runs exactly one case.
+`test_id:tc-add-01`.
+To run one case: `robot --include test_id:tc-add-01 testcases`.
 
 | Suite | Cases |
 |---|---|
-| `testcases/web/todo/TC_WEB_TODO_SC_001.robot` | Add todo – basic |
-| `testcases/web/todo/TC_WEB_TODO_SC_002.robot` | Add todo – input variants (data-driven) |
+| `testcases/web/todo/TC_WEB_TODO_SC_001.robot` | Add todo - basic |
+| `testcases/web/todo/TC_WEB_TODO_SC_002.robot` | Add todo - input variants (data-driven) |
 | `testcases/web/todo/TC_WEB_TODO_SC_003.robot` | Complete / mark all |
 | `testcases/web/todo/TC_WEB_TODO_SC_004.robot` | Edit |
 | `testcases/web/todo/TC_WEB_TODO_SC_005.robot` | Delete / clear completed |
@@ -19,7 +19,7 @@ Each row maps to a Robot test whose name starts with the ID (`TC_ADD_01 Add a si
 
 1. Walked the spec section by section (New todo, Mark all, Item, Editing, Counter, Clear completed, Persistence, Routing).
 2. For each rule, wrote one positive case, then the boundaries that break it most often: blank input, whitespace, very long text, non-ASCII text, markup.
-3. Added cases where two features meet, because that is where state bugs usually hide: editing a completed item, completing an item while a filter is active, toggle-all after clear completed.
+3. Added cases where two features meet, since state bugs usually show up there: editing a completed item, completing an item while a filter is active, toggle-all after clear completed.
 4. Kept out things that automation does badly or that add no signal here: visual styling, hover colours, cross-browser pixel layout. Those stay in a short manual checklist (bottom of this file).
 
 Priority: **P1** = core flow, breaks the product if it fails (also tagged `smoke`). **P2** = important rule. **P3** = edge case / robustness.
@@ -58,7 +58,7 @@ Priority: **P1** = core flow, breaks the product if it fails (also tagged `smoke
 | TC-EDT-03 | Change text, click away (blur) | New title saved | P2 |
 | TC-EDT-04 | Edit with surrounding spaces | Saved trimmed | P3 |
 | TC-EDT-05 | Clear text (empty or spaces), press Enter | Item is deleted | P2 |
-| TC-EDT-06 | Change text, press Escape | Change discarded, leaves edit mode – **known issue** | P2 |
+| TC-EDT-06 | Change text, press Escape | Change discarded, leaves edit mode - **known issue** | P2 |
 | TC-EDT-07 | Edit a completed item | Stays completed | P3 |
 
 ## Delete / clear
@@ -87,8 +87,8 @@ Priority: **P1** = core flow, breaks the product if it fails (also tagged `smoke
 | ID | Scenario | Expected | Priority |
 |---|---|---|---|
 | TC-CNT-01 | 0, 1, 2 active items | "0 items", "1 item", "2 items" | P2 |
-| TC-CNT-02 | Counter markup | Number wrapped in `<strong>` – **known issue** | P3 |
-| TC-PER-01 | Add items, tick one, reload | Items and states restored – **known issue** | P2 |
+| TC-CNT-02 | Counter markup | Number wrapped in `<strong>` - **known issue** | P3 |
+| TC-PER-01 | Add items, tick one, reload | Items and states restored - **known issue** | P2 |
 | TC-PER-02 | Select Completed, reload | Filter still Completed | P3 |
 
 ## Findings from the run
@@ -102,9 +102,9 @@ suite with the tag `known_issue` and the run uses `--skiponfailure known_issue`.
 
 | ID | Spec says | Build does | Impact |
 |---|---|---|---|
-| TC-PER-01 | Persist todos to localStorage | Nothing is saved; reload empties the list | High – user loses data |
+| TC-PER-01 | Persist todos to localStorage | Nothing is saved; reload empties the list | High - user loses data |
 | TC-EDT-06 | Escape cancels the edit | Escape does nothing; blur then saves the half-typed text | Medium |
-| TC-CNT-02 | Counter number inside `<strong>` | Plain text, and the label reads "items left!" | Low – cosmetic |
+| TC-CNT-02 | Counter number inside `<strong>` | Plain text, and the label reads "items left!" | Low - cosmetic |
 
 ## Manual checklist (not automated on purpose)
 

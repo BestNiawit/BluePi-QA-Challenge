@@ -1,9 +1,8 @@
 """A stand-in for https://qa-register.com/api/*.
 
-The real endpoints in the challenge are not reachable, so this stub encodes
-the business rules I assumed in Part 1. It exists so the Part 1 API test
-cases can be executed today, and so the team can argue about the rules in
-code rather than in a meeting. Every assumption is listed in README.md.
+The endpoints in the challenge are not reachable, so this stub implements
+the business rules assumed in the Part 1 test cases. The assumptions are
+listed in README.md and still need to be confirmed with the PO.
 
 Run standalone:  python tooling/Library/registration_stub.py   (127.0.0.1:5055)
 From Robot:      Library    tooling/Library/registration_stub.py  ->  Start Registration Stub

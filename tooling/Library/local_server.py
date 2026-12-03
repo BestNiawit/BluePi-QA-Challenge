@@ -1,4 +1,4 @@
-"""Serves app_under_test/ on a free local port, for ENV:local runs and CI."""
+"""Serves app_under_test/ on a free local port, for ENV:mock runs and CI."""
 from __future__ import annotations
 
 import functools

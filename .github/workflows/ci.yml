@@ -1,0 +1,75 @@
+name: CI
+
+# Every push and PR runs against the mock environment:
+#   - TodoMVC: the bundled build in app_under_test/
+#   - Registration API: the Flask stub in tooling/Library/registration_stub.py
+# so a red build always means our change broke something, not the network.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install robotframework-robocop==9.5.0 robotframework-tidy==4.18.0
+      - name: robocop
+        run: robocop check testcases keywords resources
+      - name: robotidy
+        run: robotidy --check --diff testcases keywords resources
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ENV: mock
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          rfbrowser init chromium
+
+      - name: Smoke
+        run: robot --variable ENV:$ENV --include smoke --outputdir results/smoke testcases
+
+      - name: Regression (parallel)
+        run: |
+          pabot --processes 4 --variable ENV:$ENV \
+                --skiponfailure known_issue \
+                --outputdir results/regression testcases
+
+      - name: Summary
+        if: always()
+        run: python tooling/scripts/ci_summary.py results/regression/output.xml >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-results
+          path: results/
+          retention-days: 14

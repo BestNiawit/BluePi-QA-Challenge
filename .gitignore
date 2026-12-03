@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+results/
+pabot_results/
+.pabotsuitenames
+output.xml
+log.html
+report.html
+browser/
+playwright-log.txt
+.robocop_cache/
+.DS_Store
