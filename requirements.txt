@@ -1,0 +1,15 @@
+# Test framework
+robotframework==7.5.1
+robotframework-browser==21.1.0      # Playwright under the hood; run `rfbrowser init` once after install
+robotframework-pabot==5.2.2         # parallel runs
+robotframework-requests==0.9.7      # API suites (bonus)
+PyYAML==6.0.3
+
+# Registration API stub + contract check (bonus)
+Flask==3.1.3
+jsonschema==4.26.0
+
+# Lint / format
+robotframework-robocop==9.5.0
+robotframework-tidy==4.18.0
+pre-commit==4.0.1

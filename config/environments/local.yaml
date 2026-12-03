@@ -1,0 +1,6 @@
+# Bundled copy of the same React build, served by tooling/Library/local_server.py.
+# base_url "auto" = start the local server on a free port.
+web:
+  base_url: "auto"
+api:
+  base_url: "auto"   # start tooling/Library/registration_stub.py

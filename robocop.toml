@@ -1,0 +1,5 @@
+[tool.robocop.lint]
+threshold = "W"
+# DOC02: test names are written as the expected behaviour; keywords and suites stay documented.
+# VAR05/VAR06: suite/test variables hold per-run URL and per-test API session state on purpose.
+ignore = ["DOC02", "VAR05", "VAR06", "line-too-long", "too-many-calls-in-keyword", "too-long-test-case", "too-many-calls-in-test-case", "LEN03", "LEN08", "TAG05", "ORD01", "ORD02"]

@@ -1,0 +1,41 @@
+# Test data per suite. Keys follow the suite file name: TC_WEB_TODO_SC_001.robot -> TC_TODO_SC_001
+TC_TODO_COMMON:
+  three_todos: ["Buy milk", "Pay electricity bill", "Book dentist"]
+
+TC_TODO_SC_001:
+  single: "Buy milk"
+  ordered: ["first", "second", "third"]
+  padded: "   Buy milk   "
+  blank_inputs:
+    empty: ""
+    spaces: "     "
+  text_variants:
+    thai: "ซื้อนมให้แม่"
+    emoji: "Ship release 🚀"
+    symbols: "Pay 50% of bill & tip (ASAP) #1"
+    numbers_only: "1234567890"
+  markup_inputs:
+    script_tag: "<script>window.__xss = true</script>"
+    img_onerror: '<img src=x onerror="window.__xss = true">'
+    bold_tag: "<b>not bold</b>"
+  long_title_length: 500
+
+TC_TODO_SC_003:
+  new_title: "Buy oat milk"
+  padded_title: "   Buy oat milk   "
+  discarded_title: "Should not be saved"
+
+# Registration API (bonus) - valid person and bank account known to the stub
+TC_REG_COMMON:
+  new_phone: "0891234567"
+  registered_phone: "0812345678"
+  person:
+    citizen_id: "1101700230708"
+    laser_code: "JT1234567890"
+    first_name: "สมชาย"
+    last_name: "ใจดี"
+    birth_date: "15/06/2535"
+  bank:
+    bank_code: "KBANK"
+    account_number: "1234567890"
+    account_name: "สมชาย ใจดี"

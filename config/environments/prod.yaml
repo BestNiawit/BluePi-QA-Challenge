@@ -1,0 +1,4 @@
+web:
+  base_url: "https://todomvc.com/examples/react/dist/"
+api:
+  base_url: ""   # registration API is not public; see README (bonus)
