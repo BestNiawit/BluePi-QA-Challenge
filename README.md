@@ -8,17 +8,35 @@ Automation for the BluePi QA challenge, written with Robot Framework.
 
 ## Setup
 
-You need Python 3.10+ and Node.js 18+ (Browser library runs Playwright on Node).
+You need Python 3.11+ (`robotframework-browser` 21.x doesn't install on 3.10; CI uses 3.12) and
+Node.js 18+ (Browser library runs Playwright on Node).
 
 ```bash
 git clone https://github.com/BestNiawit/BluePi-QA-Challenge.git
 cd BluePi-QA-Challenge
 
-python3 -m venv .venv
+python3.12 -m venv .venv         # any 3.11+; check with: python3 --version
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 rfbrowser init chromium          # first time only, downloads the browser
 ```
+
+Always activate the venv before running. If you get `No module named 'Browser'`, `robot` is coming from
+your global Python instead of `.venv` (check with `which robot`).
+
+### Chromium crashes on macOS
+
+On some macOS versions the Chromium that `rfbrowser init` downloads dies after a couple of tests
+(`Target page, context or browser has been closed`, with `icudtl.dat not found in bundle` in the log).
+Use your installed Google Chrome instead via `BROWSER_PATH`:
+
+```bash
+robot --variable ENV:prod --skiponfailure known_issue \
+  --variable "BROWSER_PATH:/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --outputdir results testcases/web
+```
+
+The same `--variable BROWSER_PATH:...` works with `pabot` and every command below.
 
 ## Run
 
