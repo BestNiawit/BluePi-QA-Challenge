@@ -86,5 +86,8 @@ minimum age 20, one ID card per account, GSB account number is 12 digits.
 
 ## CI
 
-- `ci.yml` - on push and PR: robocop + robotidy, smoke, then the full run on mock
-- `nightly-prod.yml` - TodoMVC against the real site every night
+- `ci.yml` - robocop + robotidy, smoke, then the full run on mock
+- `nightly-prod.yml` - TodoMVC against the real site
+
+Both only run manually for now (Actions > Run workflow). The push / PR / schedule triggers are
+commented out at the top of each file.

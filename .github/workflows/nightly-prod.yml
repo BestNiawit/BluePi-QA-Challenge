@@ -3,9 +3,10 @@ name: Nightly (prod)
 # Same web suite, pointed at the real todomvc.com, to catch changes on their side.
 # API suites still use the stub because the registration API is not public.
 
+# Schedule is turned off for now, run it from the Actions tab (Run workflow).
 on:
-  schedule:
-    - cron: "0 19 * * *"   # 02:00 Bangkok
+  # schedule:
+  #   - cron: "0 19 * * *"   # 02:00 Bangkok
   workflow_dispatch:
 
 jobs:
