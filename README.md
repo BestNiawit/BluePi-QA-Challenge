@@ -6,6 +6,29 @@ Automation for the BluePi QA challenge, written with Robot Framework.
 - `testcases/api` - API tests for the registration flow in Part 1, run against a small stub
 - `load_test` - k6 script for Part 3
 
+## What's covered
+
+The challenge only gives the URL, so expected behaviour for TodoMVC comes from the
+[TodoMVC app spec](https://github.com/tastejs/todomvc/blob/master/app-spec.md), the doc every TodoMVC version is supposed to follow.
+Full list with priority is in [docs/TEST_CASES.md](docs/TEST_CASES.md).
+
+TodoMVC (45 tests)
+
+- Add: add/order, trim spaces, empty or spaces only is ignored, Thai/emoji/symbols, HTML/script in title shows as text, very long title
+- Complete: mark/unmark one item, toggle all, toggle all follows the items
+- Edit: double click, save with Enter and on blur, empty title deletes the item, Escape cancels, keeps completed state
+- Delete: x button, clear completed, back to empty state
+- Filter: All/Active/Completed, URL `#/active` `#/completed`, browser back, completing an item inside Active view
+- Counter and persistence: 0 items / 1 item / 2 items, data still there after reload
+
+Registration API (34 tests, against the stub, same IDs as the Part 1 sheet)
+
+- Phone: new/registered number, formats, invalid number, OTP resend limit
+- OTP: correct/wrong, format, expired, lock after 5 tries, replay, wrong ref code
+- Identity: citizen ID checksum, laser code, Thai name, birth date, age under 20, ID already used, calling out of order
+- Bank: supported banks, account length per bank, account must be the same person, bank down
+- Register: full happy path, missing steps, double submit
+
 ## Setup
 
 You need Python 3.11+ (`robotframework-browser` 21.x doesn't install on 3.10; CI uses 3.12) and
@@ -72,7 +95,8 @@ Last run (2026-12-03, macOS, Python 3.12, Google Chrome via `BROWSER_PATH`):
 | Mock, everything (web + API) | `pabot --processes 4 --variable ENV:mock ... testcases` | 79 | 76 | 0 | 3 |
 | Prod, TodoMVC on todomvc.com | `robot --variable ENV:prod ... testcases/web` | 45 | 42 | 0 | 3 |
 
-The 3 skipped ones are real bugs in the React TodoMVC build. They're tagged `known_issue` so they show up in
+The 3 skipped ones are real bugs in the React TodoMVC build (it doesn't follow the
+[app spec](https://github.com/tastejs/todomvc/blob/master/app-spec.md) here). They're tagged `known_issue` so they show up in
 the report with the error but don't break the pipeline:
 
 - TC_PER_01 - todos disappear after refresh (spec says save to localStorage)
